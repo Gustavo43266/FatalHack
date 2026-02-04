@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clash Royale</title>
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" sizes="192x192" href="icone.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: #000;
+        color: #fff;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    #holograma {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+    }
+
+    .glass-container {
+        position: relative;
+        z-index: 1;
+        width: 85%;
+        max-width: 380px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(138, 43, 226, 0.3); /* Borda Roxa */
+        border-radius: 24px;
+        padding: 25px;
+        backdrop-filter: blur(8px);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .height-painel { height: 80vh; }
+    .height-login { height: auto; text-align: center; }
+
+    .title {
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 30px;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .input-key {
+        width: 100%;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(138, 43, 226, 0.2);
+        border-radius: 16px;
+        color: #fff;
+        margin-bottom: 20px;
+        box-sizing: border-box;
+        text-align: center;
+        outline: none;
+    }
+
+    .btn-logar {
+        width: 100%;
+        padding: 15px;
+        background: #8a2be2; /* Roxo */
+        color: #fff;
+        border: none;
+        border-radius: 16px;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+    }
+
+    .card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 15px;
+    }
+
+    .card-text h3 { margin: 0; font-size: 16px; }
+    .card-text p { margin: 5px 0 0; font-size: 12px; color: #bbb; }
+
+    .switch { position: relative; width: 46px; height: 24px; }
+    .switch input { display: none; }
+    .slider {
+        position: absolute; cursor: pointer; background: #333;
+        border-radius: 30px; top: 0; left: 0; right: 0; bottom: 0; transition: .3s;
+    }
+    .slider:before {
+        content: ""; position: absolute; width: 18px; height: 18px;
+        background: #fff; border-radius: 50%; top: 3px; left: 4px; transition: .3s;
+    }
+    input:checked + .slider { background: #8a2be2; } /* Switch Roxo */
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    .status-badge {
+        margin-top: auto;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 12px;
+        border-radius: 14px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 14px;
+        color: #8a2be2;
+    }
+
+    .inject-btn {
+        width: 100%;
+        padding: 14px;
+        margin-top: 15px;
+        background: #8a2be2; /* Roxo */
+        border: none;
+        border-radius: 16px;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        text-transform: uppercase;
+    }
+
+    .inject-btn.loading {
+        pointer-events: none;
+        opacity: 0.85;
+    }
+
+    .inject-bar {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 4px;
+        width: 0%;
+        background: #fff;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="holograma"></canvas>
+
+<div class="glass-container height-login" id="tela-login">
+    <div class="title">BEM-VINDO</div> <div style="margin-bottom: 15px; font-size: 14px; color: #bbb;">Coloque a key de acesso</div>
+    <input type="text" id="key-input" class="input-key" placeholder="insira a key...">
+    <button class="btn-logar" onclick="entrar()">logar</button>
+</div>
+
+<div class="glass-container height-painel" id="tela-painel" style="display: none;">
+    <div class="title">AUX fatal X</div>
+
+    <div class="card">
+        <div class="card-text">
+            <h3>Aimbot legit</h3>
+            <p>Melhora o alinhamento da mira.</p>
+        </div>
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="card">
+        <div class="card-text">
+            <h3>Remover travamentos</h3>
+            <p>Diminui o recuo das armas.</p>
+        </div>
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="card">
+        <div class="card-text">
+            <h3>melhorar 2x</h3>
+            <p>melhore sua mira 2x.</p>
+        </div>
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="card">
+        <div class="card-text">
+            <h3>Recuo 10x</h3>
+            <p>Melhora o recuo em ate 10x.</p>
+        </div>
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <button class="inject-btn" onclick="injetarArquivos()">
+        INJETAR ARQUIVOS
+        <div class="inject-bar" id="injectBar"></div>
+    </button>
+
+    <div class="status-badge">
+        CRIADOR - GUSTAVO_FFZ
+    </div>
+</div>
+
+<script>
+    function entrar() {
+        var key = document.getElementById("key-input").value;
+        if (key === "keypremium11") {
+            document.getElementById("tela-login").style.display = "none";
+            document.getElementById("tela-painel").style.display = "flex";
+        } else {
+            alert("ERRO: Key incorreta!");
+        }
+    }
+
+    function injetarArquivos() {
+        const btn = document.querySelector('.inject-btn');
+        const bar = document.getElementById('injectBar');
+
+        btn.classList.add('loading');
+        btn.innerHTML = 'INJETANDO... <div class="inject-bar" id="injectBar"></div>';
+
+        let progresso = 0;
+        const intervalo = setInterval(() => {
+            progresso += 3.33;
+            document.getElementById('injectBar').style.width = progresso + '%';
+
+            if (progresso >= 100) {
+                clearInterval(intervalo);
+                window.location.href = 'freefire://';
+            }
+        }, 100);
+    }
+
+    // HOLOGRAMA COM COR ROXA
+    const canvas = document.getElementById('holograma');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    class Dot {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.speedX = (Math.random() - 0.5) * 0.8;
+            this.speedY = (Math.random() - 0.5) * 0.8;
+        }
+        draw() {
+            ctx.fillStyle = 'rgba(138, 43, 226, 0.7)'; // Pontos Roxos
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+            if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+        }
+    }
+
+    function init() {
+        dots = [];
+        for (let i = 0; i < 60; i++) dots.push(new Dot());
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        dots.forEach((dot, index) => {
+            dot.update();
+            dot.draw();
+            for (let j = index; j < dots.length; j++) {
+                let dx = dot.x - dots[j].x;
+                let dy = dot.y - dots[j].y;
+                let dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < 120) {
+                    ctx.strokeStyle = `rgba(138, 43, 226, ${1 - dist/120})`; // Linhas Roxas
+                    ctx.lineWidth = 0.6;
+                    ctx.beginPath();
+                    ctx.moveTo(dot.x, dot.y);
+                    ctx.lineTo(dots[j].x, dots[j].y);
+                    ctx.stroke();
+                }
+            }
+        });
+        requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+
+    window.onresize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        init();
+    }
+</script>
+
+</body>
+</html>
